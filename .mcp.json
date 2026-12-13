@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ddr-ng": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "ddr-ng-mcp@22.1.1"],
+      "env": { "DDR_NG_MCP_LANG": "es" }
+    }
+  }
+}

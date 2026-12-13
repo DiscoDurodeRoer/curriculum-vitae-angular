@@ -1,16 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { Sidebar } from './core/components/sidebar/sidebar';
+import { Component } from '@angular/core';
 import { Content } from './core/components/content/content';
 
 @Component({
   selector: 'app-root',
   imports: [
-    Content,
-    Sidebar
+    Content
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('curriculum-vitae');
-}
+export class App {}

@@ -1,43 +1,34 @@
-<section>
-    <ddr-card>
-        <h4 card-title>{{'education' | ddrTranslate}}</h4>
-        <div card-content>
-            @for(education of educationData(); track education.title){
+<section aria-labelledby="education-title">
+    <h2 id="education-title" class="cv-section__title">{{'education' | ddrTranslate}}</h2>
+
+    <ol class="cv-entries">
+        @for(education of educationData(); track education.title){
+            <li class="cv-entry">
+                <p class="cv-entry__when">
+                    <time [attr.datetime]="education.start">{{education.start | date: 'MMM yyyy':undefined:locale() | titlecase}}</time>
+                    –
+                    @if(education.end){
+                        <time [attr.datetime]="education.end">{{education.end | date: 'MMM yyyy':undefined:locale() | titlecase}}</time>
+                    }@else{
+                        <span>{{'present' | ddrTranslate}}</span>
+                    }
+                </p>
 
                 <article>
-                    <ddr-card
-                        [border]="false"
-                        [shadow]="false">
-                        <h5 card-title>
-                            <span>{{education.title | ddrTranslate}}</span> · <time [attr.datetime]="education.start | date: 'MM yyyy':undefined:locale() | titlecase">{{education.start | date: 'MMMM yyyy':undefined:locale() | titlecase}}</time> - 
-                            @if(education.end){
-                                <time [attr.datetime]="education.end | date: 'MM yyyy':undefined:locale() | titlecase">{{education.end | date: 'MMMM yyyy':undefined:locale() | titlecase}}</time>
-                            }@else{
-                                <span>{{'present' | ddrTranslate}}</span>
-                            }
-                        </h5>
-                        <div card-content>
-                            <div class="row">
-                                <div class="col-12">
-                                    <span>{{education.center | ddrTranslate}}{{education.city ? ', ' + education.city : ''}}{{education.country ? ', ' + education.country : ''}}</span>
-                                </div>
-                            </div>
-                            @if(education.url){
-                                <div class="row mt-3">
-                                    <div class="col-12">
-                                        <ddr-button 
-                                            [text]="'view.diploma' | ddrTranslate"
-                                            size="medium"
-                                            icon="bi bi-eye"
-                                            (action)="viewDiploma(education.url)"/>
-                                    </div>
-                                </div>
-                            }
-                            <hr />
-                        </div>
-                    </ddr-card>
+                    <h3 class="cv-entry__title">{{education.title | ddrTranslate}}</h3>
+                    <p class="cv-entry__meta">
+                        {{education.center | ddrTranslate}}{{education.city ? ', ' + education.city : ''}}
+                    </p>
+                    @if(education.url){
+                        <ddr-button
+                            class="cv-entry__doc"
+                            [text]="'view.diploma' | ddrTranslate"
+                            icon="bi bi-file-earmark-text"
+                            size="small"
+                            (action)="viewDiploma(education.url)" />
+                    }
                 </article>
-            }
-        </div>
-    </ddr-card>
+            </li>
+        }
+    </ol>
 </section>

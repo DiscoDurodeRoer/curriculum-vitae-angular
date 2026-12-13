@@ -31,7 +31,7 @@ export class CurriculumVitae {
   ngOnInit(): void {
     const lang = this.activateRoute.snapshot.queryParamMap.get('lang');
 
-    if (lang && this.ddrTranslateService.availableLanguages().includes(lang)) {
+    if (lang && this.ddrTranslateService.availableLanguages().some(language => language.value === lang)) {
       this.ddrTranslateService.changeLanguage(lang);
       this.meta.addTag({
         name: 'description',

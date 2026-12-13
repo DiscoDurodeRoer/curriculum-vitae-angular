@@ -1,15 +1,79 @@
-html,
-body {
-    height: 100%;
-    overflow: hidden;
+/* Tokens del CV, por tema (el tema de ddr-ng es una clase en <body>) */
+
+.ddr-light {
+    /* Paleta de ddr-light: papel blanco, tinta casi negra y grises */
+    --cv-ground: #f8f9fa;
+    --cv-sheet: #ffffff;
+    --cv-ink: #1a1a1a;
+    --cv-muted: #5c5c5c;
+    --cv-rule: #eaeaea;
+    --cv-accent: #1a1a1a;
+    --cv-action: #1a1a1a;
+    --cv-tint: #f0f0f0;
+    --cv-tint-ink: #1a1a1a;
+    --cv-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
-body {
-    background:
-        linear-gradient(135deg, #0000 20.5%, #8d8d8d 0 29.5%, #0000 0) 0 7px,
-        linear-gradient(45deg, #0000 8%, #8d8d8d 0 17%, #0000 0 58%) 14px 0,
-        linear-gradient(135deg, #0000 8%, #8d8d8d 0 17%, #0000 0 58%, #8d8d8d 0 67%, #0000 0),
-        linear-gradient(45deg, #0000 8%, #8d8d8d 0 17%, #0000 0 58%, #8d8d8d 0 67%, #0000 0 83%, #8d8d8d 0 92%, #0000 0),
-        #505050;
-    background-size: 28px 28px
+.ddr-dark {
+    --cv-ground: #18181b;
+    --cv-sheet: #25252a;
+    --cv-ink: #f2f3f5;
+    --cv-muted: #b3b8c1;
+    --cv-rule: #3a3a42;
+    --cv-accent: #8dbbe2;
+    --cv-action: #8dbbe2;
+    --cv-tint: #3a3d47;
+    --cv-tint-ink: #d6e4f1;
+    --cv-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--cv-rule) var(--cv-ground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body,
+body.ddr-light,
+body.ddr-dark {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cv-ground);
+    color: var(--cv-ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+::selection {
+    background: var(--cv-action);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cv-action);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+a {
+    color: var(--cv-accent);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
 }

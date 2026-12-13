@@ -1,0 +1,4 @@
+@use '../../../../shared/styles/cv-section';
+
+@include cv-section.section-title;
+@include cv-section.entries;

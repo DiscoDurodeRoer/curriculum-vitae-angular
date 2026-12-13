@@ -1,31 +1,26 @@
-<section>
-    <ddr-card>
-        <h4 card-title>{{'certificates' | ddrTranslate}}</h4>
-        <div card-content>
-            @for(certificate of certificatesData(); track certificate.title){
+<section aria-labelledby="certificates-title">
+    <h2 id="certificates-title" class="cv-section__title">{{'certificates' | ddrTranslate}}</h2>
+
+    <ul class="cv-entries">
+        @for(certificate of certificatesData(); track certificate.title){
+            <li class="cv-entry">
+                <p class="cv-entry__when">
+                    <time [attr.datetime]="certificate.date">{{certificate.date | date: 'MMM yyyy':undefined:locale() | titlecase}}</time>
+                </p>
 
                 <article>
-                    <ddr-card
-                        [border]="false"
-                        [shadow]="false">
-                        <h5 card-title>
-                            <span>{{certificate.title | ddrTranslate}}</span> · <span>{{certificate.center}}</span> · <time [attr.datetime]="certificate.date | date: 'MM yyyy':undefined:locale() | titlecase">{{certificate.date | date: 'MMMM yyyy':undefined:locale() | titlecase}}</time>
-                        </h5>
-                        
-                        <div card-content>
-                            @if(certificate.url){
-                                <ddr-button 
-                                    [text]="'view.certificate' | ddrTranslate"
-                                    size="medium"
-                                    icon="bi bi-eye"
-                                    (action)="viewCertificate(certificate.url)"/>
-                            }
-                            <hr />
-                        </div>
-                    </ddr-card>
+                    <h3 class="cv-entry__title">{{certificate.title | ddrTranslate}}</h3>
+                    <p class="cv-entry__meta">{{certificate.center}}</p>
+                    @if(certificate.url){
+                        <ddr-button
+                            class="cv-entry__doc"
+                            [text]="'view.certificate' | ddrTranslate"
+                            icon="bi bi-file-earmark-text"
+                            size="small"
+                            (action)="viewCertificate(certificate.url)" />
+                    }
                 </article>
-            }
-        </div>
-    </ddr-card>
+            </li>
+        }
+    </ul>
 </section>
-

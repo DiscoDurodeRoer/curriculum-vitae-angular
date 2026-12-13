@@ -1,5 +1,4 @@
 import { Component, effect, inject, Signal, signal, WritableSignal } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
 import { CertificateData } from '../../models/certificate-data.model';
 import { DdrTranslatePipe, DdrTranslateService } from 'ddr-ng/translate';
 import { DatePipe, TitleCasePipe } from '@angular/common';
@@ -10,7 +9,6 @@ import { DdrButtonComponent } from 'ddr-ng/components/button';
 @Component({
   selector: 'app-certificates',
   imports: [
-    DdrCardComponent,
     DdrButtonComponent,
     DdrTranslatePipe,
     DatePipe,

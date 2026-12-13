@@ -60,6 +60,7 @@
     "about.me.3": "Mi experiencia se centra especialmente en arquitectura frontend, bibliotecas de componentes y desarrollo de aplicaciones reutilizables, participando también en la construcción e integración de servicios backend.",
     "about.me.4": "Soy creador de ddr-ng, una biblioteca de componentes para Angular orientada a mejorar la reutilización, consistencia y experiencia de desarrollo.",
     "about.me.5": "A lo largo de mi trayectoria he trabajado en proyectos de sectores como energía, industria y sanidad, además de participar en proyectos propios y actividades de formación y mentoring.",
+    "axess.bullet.1": "Desarrollo de producto para estaciones de esquí internacionales.",
     "accenture.bullet.1": "Evolución de una biblioteca de más de 50 componentes utilizada por más de 5 equipos de desarrollo para construir aplicaciones internas y corporativas de Iberdrola.",
     "accenture.bullet.2": "Mejora y ampliación de componentes, orientadas a aumentar la reutilización, escalabilidad y consistencia visual entre las aplicaciones.",
     "accenture.bullet.3": "Estandarización de la documentación de la biblioteca mediante Storybook, facilitando la adopción y uso de los componentes por los distintos equipos.",
@@ -79,5 +80,9 @@
     "indra.bullet.1": "Participé en el desarrollo y mantenimiento de aplicaciones sanitarias críticas utilizadas por organismos públicos como el Servicio Madrileño de Salud (SERMAS) y el Servicio Gallego de Salud (SERGAS).",
     "indra.bullet.2": "Contribuí al desarrollo de una aplicación de vacunaciones para la gestión y seguimiento de campañas masivas, especialmente durante la etapa COVID.",
     "indra.bullet.3": "Contribuí al desarrollo de una plataforma de telemedicina para facilitar la conexión segura entre pacientes y profesionales sanitarios.",
-    "indra.bullet.4": "Desarrollé soluciones móviles y aplicaciones sanitarias, incluyendo la Tarjeta Sanitaria Virtual de Madrid y aplicaciones para clínicas privadas adaptadas a necesidades específicas del sector."
+    "indra.bullet.4": "Desarrollé soluciones móviles y aplicaciones sanitarias, incluyendo la Tarjeta Sanitaria Virtual de Madrid y aplicaciones para clínicas privadas adaptadas a necesidades específicas del sector.",
+    "languages": "Idiomas",
+    "aria.settings": "Preferencias de idioma y tema",
+    "aria.profile.summary": "Resumen del perfil",
+    "aria.photo": "Foto de Fernando Ureña Gómez"
 }

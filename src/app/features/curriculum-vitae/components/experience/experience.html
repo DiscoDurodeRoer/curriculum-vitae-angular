@@ -1,67 +1,56 @@
-<section>
-    <ddr-card>
-        <h4 card-title>{{'experience' | ddrTranslate}}</h4>
-        <div card-content>
-            @for(experience of experienceData(); track experience.company; let first = $first){
+<section aria-labelledby="experience-title">
+    <h2 id="experience-title" class="cv-section__title">{{'experience' | ddrTranslate}}</h2>
 
-                @let title = `${experience.company} · ${experience.start | date: 'MMMM yyyy':undefined:locale() | titlecase } - ${experience.end ? (experience.end | date: 'MMMM yyyy':undefined:locale() | titlecase ) : ('present' | ddrTranslate)}`;
+    <ol class="cv-entries">
+        @for(experience of experienceData(); track experience.company){
+            <li class="cv-entry">
+                <p class="cv-entry__when">
+                    <time [attr.datetime]="experience.start">{{experience.start | date: 'MMM yyyy':undefined:locale() | titlecase}}</time>
+                    @if(experience.end !== experience.start){
+                        –
+                        @if(experience.end){
+                            <time [attr.datetime]="experience.end">{{experience.end | date: 'MMM yyyy':undefined:locale() | titlecase}}</time>
+                        }@else{
+                            <span>{{'present' | ddrTranslate}}</span>
+                        }
+                    }
+                </p>
 
                 <article>
-                    <ddr-accordion 
-                        [titleAccordion]="title"
-                        [open]="first"
-                        [shadow]="false" 
-                        [border]="false"
-                        [slim]="true">
-                        <div content-accordion>
-                            <div class="row mt-2 mb-2">
-                                <div class="col-12">
-                                    <h5>{{experience.jobTitle | ddrTranslate}} · {{experience.location | ddrTranslate}}, {{experience.country | ddrTranslate}} · {{experience.type | ddrTranslate}}</h5>
-                                </div>
-                            </div>
-                            <hr />
-                            <div class="row">
-                                <div class="col-12">
-                                    <ul>
-                                        @for(bullet of experience.bullets; track bullet){
-                                            <li>{{bullet | ddrTranslate}}</li>
-                                        }
-                                    </ul>
-                                </div>
-                            </div>
-                            @if(experience.url){
-                                <ddr-button 
-                                    [text]="'view.recommendation.letter' | ddrTranslate"
-                                    icon="bi bi-eye"
-                                    size="medium"
-                                    (action)="viewRecomendationLetter(experience.url)"/>
-                            }
-                            <hr />
-                            <div class="row mb-2">
-                                <div class="col-12">
-                                    <span class="d-block h5 mb-3 mt-2">{{'technologies' | ddrTranslate}}</span>
-                                    @for(technology of experience.technologies; track technology){
-                                        <app-badge-tech [technology]="technology" />
-                                    }
-                                </div>
-                            </div>
-                            @if(experience.methodologies.length){
-                                <div class="row mb-2">
-                                    <div class="col-12">
-                                        <h5 class="mb-3 mt-2">{{'methodologies' | ddrTranslate}}</h5>
-                                        @for(methodology of experience.methodologies; track methodology){
-                                            <ddr-badge-pill 
-                                                [text]="methodology | ddrTranslate"
-                                                [canClick]="false" />
-                                        }
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    </ddr-accordion>
+                    <h3 class="cv-entry__title">{{experience.company}}</h3>
+                    <p class="cv-entry__meta">
+                        {{experience.jobTitle | ddrTranslate}} · {{experience.location | ddrTranslate}}, {{experience.country | ddrTranslate}} · {{experience.type | ddrTranslate}}
+                    </p>
+
+                    <ul class="cv-entry__bullets">
+                        @for(bullet of experience.bullets; track bullet){
+                            <li [innerHTML]="bullet | ddrTranslate | emphasis"></li>
+                        }
+                    </ul>
+
+                    <div class="cv-entry__tags" [attr.aria-label]="'technologies' | ddrTranslate" role="group">
+                        @for(technology of experience.technologies; track technology){
+                            <app-badge-tech [technology]="technology" />
+                        }
+                        @for(methodology of experience.methodologies; track methodology){
+                            <ddr-badge-pill
+                                customClass="cv-pill-outline"
+                                size="small"
+                                [text]="methodology | ddrTranslate"
+                                [canClick]="false" />
+                        }
+                    </div>
+
+                    @if(experience.url){
+                        <ddr-button
+                            class="cv-entry__doc"
+                            [text]="'view.recommendation.letter' | ddrTranslate"
+                            icon="bi bi-file-earmark-text"
+                            size="small"
+                            (action)="viewRecomendationLetter(experience.url)" />
+                    }
                 </article>
-                
-            }
-        </div>
-    </ddr-card>
+            </li>
+        }
+    </ol>
 </section>

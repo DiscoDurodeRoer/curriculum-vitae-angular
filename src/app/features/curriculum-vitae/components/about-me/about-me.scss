@@ -1,0 +1,15 @@
+@use '../../../../shared/styles/cv-section';
+
+@include cv-section.section-title;
+
+.cv-prose {
+    display: grid;
+    gap: 12px;
+    max-width: 68ch;
+    color: var(--cv-ink);
+
+    p {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+    }
+}

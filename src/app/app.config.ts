@@ -6,7 +6,6 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideDdr } from 'ddr-ng/providers/config';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import {
   provideHttpClient,
   withInterceptors
@@ -29,15 +28,17 @@ export const appConfig: ApplicationConfig = {
         spinnerInterceptor
       ])
     ),
-    provideAnimations(),
     provideDdr({
       theme: {
-        name: 'ddr-blue'
+        name: 'ddr-light'
       },
       translate: {
         path: `/i18n/`,
         language: 'es',
-        availableLanguages: ['es', 'en']
+        availableLanguages: [
+          { label: 'language.switch.spanish', value: 'es' },
+          { label: 'language.switch.english', value: 'en' }
+        ]
       }
     })
   ]

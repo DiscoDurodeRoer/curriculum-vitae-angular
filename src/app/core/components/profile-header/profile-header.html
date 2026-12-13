@@ -1,0 +1,53 @@
+<header class="profile">
+
+    <img
+        class="profile__photo"
+        ngSrc="/img/me.webp"
+        width="168"
+        height="168"
+        [alt]="'aria.photo' | ddrTranslate"
+        priority />
+
+    <div class="profile__identity">
+        <h1 class="profile__name">Fernando Ureña Gómez</h1>
+        <p class="profile__role">{{'job.title' | ddrTranslate}}</p>
+        <p class="profile__summary">
+            {{'about.me.1' | ddrTranslate}} {{'about.me.2' | ddrTranslate}}
+        </p>
+    </div>
+
+    <div class="profile__actions">
+        <ddr-button
+            [text]="'download.cv' | ddrTranslate"
+            icon="bi bi-download"
+            size="medium"
+            [block]="true"
+            (action)="downloadCV()" />
+
+        <ul class="profile__contact">
+            <li>
+                <a href="https://www.linkedin.com/in/fernando-ure%C3%B1a-gomez-07b04049/"
+                    target="_blank"
+                    rel="noopener"
+                    [attr.aria-label]="'aria.linkedin' | ddrTranslate">
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="mailto:fernando.urena.gomez@gmail.com"
+                    [attr.aria-label]="'aria.email' | ddrTranslate">
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="https://web.whatsapp.com/send?phone=34711255631"
+                    target="_blank"
+                    rel="noopener"
+                    [attr.aria-label]="'aria.whatsapp' | ddrTranslate">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</header>

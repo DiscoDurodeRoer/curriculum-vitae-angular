@@ -1,49 +1,34 @@
-<main id="content" class="row g-0">
-    <div class="col-12">
+<div class="cv">
 
-        <div class="row">
-            <div class="col-xl-7 col-md-9 col-sm-10 col-12 m-auto mt-0 mb-0">
-                <ddr-card class="header" [showHeader]="false">
-                    <div card-content>
-                        
-                        <div class="row">
-                            <div class="col-12 p-0 d-flex align-content-stretch justify-content-center align-items-center">
+    <div class="cv__toolbar" role="group" [attr.aria-label]="'aria.settings' | ddrTranslate">
+        <ddr-language-switch
+            name="language-switch"
+            size="medium"
+            [ariaLabel]="'aria.language' | ddrTranslate"
+            (changeLanguage)="changeLanguage()" />
 
-                                <ddr-dropdown
-                                    class="me-lg-5 ms-md-3 me-md-3"
-                                    [options]="languages()"
-                                    [ariaLabel]="'aria.language' | ddrTranslate"
-                                    name="language-switch"
-                                    size="small"
-                                    [showFilter]="false"
-                                    [value]="currentLanguage()"
-                                    (selectItem)="changeLanguage($event)" />
+        <div class="cv__theme">
+            <i class="bi bi-sun" aria-hidden="true"></i>
+            <ddr-toggle
+                size="small"
+                [value]="isDarkTheme()"
+                [ariaLabel]="'aria.theme' | ddrTranslate"
+                (toggled)="changeTheme($event)" />
+            <i class="bi bi-moon" aria-hidden="true"></i>
+        </div>
+    </div>
 
-                                <i class="bi bi-sun ms-2 me-2" [class.text-light]="isDarkTheme()"></i>
-                                <ddr-toggle 
-                                    size="small"
-                                    [ariaLabel]="'aria.theme' | ddrTranslate"
-                                    (toggled)="changeTheme($event)" />
+    <ddr-card class="cv__sheet" [showHeader]="false" [shadow]="false" [border]="false">
+        <div card-content>
+            <app-profile-header />
 
-                                <i class="bi bi-moon ms-2 me-2" [class.text-light]="isDarkTheme()"></i>
-                                <ddr-button 
-                                    class="ms-lg-5 ms-md-3 me-md-3"
-                                    [text]="'download.cv' | ddrTranslate"
-                                    size="small"
-                                    (action)="downloadCV()" />
-                            
-                            </div>
-                        </div>
-
-
-                    </div>
-                </ddr-card>
+            <div class="cv__body">
+                <app-sidebar class="cv__aside" />
+                <main id="content" class="cv__main">
+                    <router-outlet />
+                </main>
             </div>
         </div>
+    </ddr-card>
 
- 
-
-        <router-outlet />
-        
-    </div>
-</main>
+</div>

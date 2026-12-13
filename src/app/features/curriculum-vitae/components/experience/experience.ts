@@ -7,8 +7,6 @@ import {
   ViewEncapsulation,
   WritableSignal
 } from '@angular/core';
-import { DdrAccordionComponent } from 'ddr-ng/components/accordion';
-import { DdrCardComponent } from 'ddr-ng/components/card';
 import { DdrTranslatePipe, DdrTranslateService } from 'ddr-ng/translate';
 import { ExperienceData } from '../../models/experience-data.model';
 import { BadgeTech } from '../../../../shared/components/badge-tech/badge-tech';
@@ -16,18 +14,18 @@ import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
 import { PdfViewerManager } from '../../../../shared/components/pdf-viewer/services/pdf-viewer-manager';
 import { pathFolderRecommendations } from '../../curriculum-vitae.constants';
+import { EmphasisPipe } from '../../../../shared/pipes/emphasis.pipe';
 
 @Component({
   selector: 'app-experience',
   imports: [
-    DdrCardComponent,
-    DdrAccordionComponent,
     DdrBadgePillComponent,
     DdrButtonComponent,
     DdrTranslatePipe,
     DatePipe,
     TitleCasePipe,
-    BadgeTech
+    BadgeTech,
+    EmphasisPipe
   ],
   templateUrl: './experience.html',
   styleUrl: './experience.scss',
@@ -43,8 +41,39 @@ export class Experience {
   public experienceData: WritableSignal<ExperienceData[]> = signal<ExperienceData[]>([
     {
       jobTitle: "Senior Full Stack Developer",
+      company: "Axess",
+      start: "2026-11",
+      location: 'saragossa',
+      country: 'spain',
+      type: 'hibrid',
+      bullets: [
+        "axess.bullet.1"
+      ],
+      technologies: [
+        'Angular',
+        'Typescript',
+        'Vitest',
+        'HTML',
+        'CSS',
+        'SCSS',
+        'Postgresql',
+        '.NET',
+        'Git',
+        'Azure',
+        'Claude'
+      ],
+      methodologies: [
+        'agile',
+        'scrum',
+        'solid',
+        'code.review'
+      ]
+    },
+    {
+      jobTitle: "Senior Full Stack Developer",
       company: "Accenture",
       start: "2024-03",
+      end: "2026-11",
       location: 'saragossa',
       country: 'spain',
       type: 'remote',
@@ -175,8 +204,8 @@ export class Experience {
     {
       jobTitle: "Frontend Angular Developer",
       company: "Indra",
-      start: "2021-02",
-      end: "2023-12",
+      start: "2017-12",
+      end: "2021-02",
       location: 'Ciudad Real',
       country: 'spain',
       type: 'presential',

@@ -1,0 +1,17 @@
+@use '../../../../shared/styles/cv-section';
+
+@include cv-section.section-title;
+@include cv-section.entries;
+@include cv-section.entry-tags;
+
+/* Los proyectos no tienen fecha: una sola columna */
+.cv-entry--project {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cv-entry__text {
+    margin-top: 10px;
+    max-width: 68ch;
+    font-size: 1rem;
+    line-height: 1.6;
+}

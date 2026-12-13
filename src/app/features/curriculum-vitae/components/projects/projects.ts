@@ -1,5 +1,4 @@
 import { Component, signal, ViewEncapsulation, WritableSignal } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
 import { DdrTranslatePipe } from 'ddr-ng/translate';
 import { ProjectData } from '../../models/project-data.model';
 import { BadgeTech } from '../../../../shared/components/badge-tech/badge-tech';
@@ -7,7 +6,6 @@ import { BadgeTech } from '../../../../shared/components/badge-tech/badge-tech';
 @Component({
   selector: 'app-projects',
   imports: [
-    DdrCardComponent,
     DdrTranslatePipe,
     BadgeTech
   ],

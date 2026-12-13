@@ -1,5 +1,4 @@
 import { Component, effect, inject, signal, WritableSignal } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
 import { DdrTranslatePipe, DdrTranslateService } from 'ddr-ng/translate';
 import { EducationData } from '../../models/education-data.model';
 import { DatePipe, TitleCasePipe } from '@angular/common';
@@ -10,7 +9,6 @@ import { pathFolderDiplomas } from '../../curriculum-vitae.constants';
 @Component({
   selector: 'app-education',
   imports: [
-    DdrCardComponent,
     DdrButtonComponent,
     DdrTranslatePipe,
     DatePipe,

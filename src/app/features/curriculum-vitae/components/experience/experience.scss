@@ -1,0 +1,31 @@
+@use '../../../../shared/styles/cv-section';
+
+@include cv-section.section-title;
+@include cv-section.entries;
+@include cv-section.entry-tags;
+
+.cv-entry__bullets {
+    margin-top: 12px;
+    padding-left: 1.1em;
+    max-width: 68ch;
+    display: grid;
+    gap: 6px;
+
+    li {
+        font-size: 1rem;
+        line-height: 1.6;
+        padding-left: 2px;
+
+        &::marker {
+            color: var(--cv-accent);
+        }
+    }
+}
+
+/* Metodologías: badge sin relleno */
+.cv-pill-outline {
+    background: transparent !important;
+    color: var(--cv-muted) !important;
+    box-shadow: inset 0 0 0 1px var(--cv-rule);
+    font-weight: 600;
+}

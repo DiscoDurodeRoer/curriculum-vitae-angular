@@ -1,27 +1,117 @@
-#content {
-    display: inline-block;
-    width: 100%;
-    padding-top: 20px;
+.cv {
+    max-width: 1088px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+}
 
-    ddr-card.header {
+.cv__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    min-height: 64px;
 
-        .ddr-card__body>div {
-            padding-bottom: 0;
-            padding-top: 0;
-        }
+    ddr-language-switch {
+        width: 150px;
+    }
+}
 
-        ddr-dropdown {
-            input {
-                max-width: 80px;
-            }
-        }
+.cv__theme {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cv-muted);
 
+    ddr-toggle {
+        display: flex;
+    }
+}
+
+ddr-card.cv__sheet {
+    display: block;
+    /* backwards y no both: un transform animado que sigue "en efecto" convierte la hoja
+       en el bloque contenedor de los position: fixed (el modal se abriría arriba del todo) */
+    animation: cv-sheet-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+    .ddr-card {
+        margin: 0;
+        background: var(--cv-sheet);
+        color: var(--cv-ink);
+        border: 1px solid var(--cv-rule);
+        border-radius: 8px;
+        box-shadow: var(--cv-shadow);
+        transition: background-color 0.25s ease-out, border-color 0.25s ease-out;
     }
 
+    .ddr-card__body {
+        padding: 0;
+    }
+}
 
+@keyframes cv-sheet-in {
+    from {
+        opacity: 0.001;
+        transform: translateY(12px);
+    }
+}
 
-    @media (max-width: 1399.98px) {
-        padding-top: 0;
+.cv__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.cv__main {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 40px 56px 56px;
+    border-right: 1px solid var(--cv-rule);
+}
+
+/* En el DOM va antes que el main (en móvil se lee primero); en escritorio, columna derecha */
+.cv__aside {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ddr-card.cv__sheet {
+        animation: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .cv__body {
+        grid-template-columns: minmax(0, 1fr);
     }
 
+    .cv__main,
+    .cv__aside {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .cv__main {
+        padding: 36px 32px 48px;
+        border-right: 0;
+    }
+
+    .cv__aside {
+        border-bottom: 1px solid var(--cv-rule);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cv {
+        padding: 0 12px 40px;
+    }
+
+    .cv__toolbar {
+        min-height: 56px;
+        gap: 14px;
+    }
+
+    .cv__main {
+        padding: 28px 20px 40px;
+    }
 }

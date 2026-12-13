@@ -60,6 +60,7 @@
     "about.me.3": "My experience focuses particularly on frontend architecture, component libraries, and reusable application development, while also contributing to the development and integration of backend services.",
     "about.me.4": "I am the creator of ddr-ng, an Angular component library focused on improving reusability, consistency, and developer experience.",
     "about.me.5": "Throughout my career, I have worked on projects across industries such as energy, manufacturing, and healthcare, while also contributing to personal projects, training, and mentoring.",
+    "axess.bullet.1": "Product development for international ski resorts.",
     "accenture.bullet.1": "Evolution of a component library with more than 50 components, used by more than 5 development teams to build Iberdrola's internal and corporate applications.",
     "accenture.bullet.2": "Improvement and expansion of components, focused on increasing reusability, scalability, and visual consistency across applications.",
     "accenture.bullet.3": "Standardization of the library documentation using Storybook, facilitating component adoption and usage across different teams.",
@@ -79,5 +80,9 @@
     "indra.bullet.1": "Contributed to the development and maintenance of critical healthcare applications used by public organizations such as the Madrid Health Service (SERMAS) and the Galician Health Service (SERGAS).",
     "indra.bullet.2": "Contributed to the development of a vaccination application for managing and tracking mass vaccination campaigns, particularly during the COVID-19 period.",
     "indra.bullet.3": "Contributed to the development of a telemedicine platform enabling secure communication between patients and healthcare professionals.",
-    "indra.bullet.4": "Developed mobile and healthcare applications, including Madrid's Virtual Health Card and solutions for private clinics tailored to specific healthcare needs."
+    "indra.bullet.4": "Developed mobile and healthcare applications, including Madrid's Virtual Health Card and solutions for private clinics tailored to specific healthcare needs.",
+    "languages": "Languages",
+    "aria.settings": "Language and theme preferences",
+    "aria.profile.summary": "Profile summary",
+    "aria.photo": "Photo of Fernando Ureña Gómez"
 }
